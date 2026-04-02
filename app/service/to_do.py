@@ -10,7 +10,7 @@ def get_task_by_name(db: Session, task_name: str) -> Task:
         raise HTTPException(404, detail=f"Task with name {task_name} doesn't exist in the the database")
     
     task = to_do_repository.get_task_by_name(db, task_name)
-    return task
+    return TaskResponse.model_validate(task)
 
 def get_task_by_id(db: Session, task_id: int) -> Task:
     if not to_do_repository.is_task_exists_by_id(db, task_id):
@@ -20,7 +20,7 @@ def get_task_by_id(db: Session, task_id: int) -> Task:
             )
     
     task = to_do_repository.get_task_by_name(db, task_id)
-    return task
+    return TaskResponse.model_validate(task)
 
 def get_all_tasks(db: Session) -> list[Task]:
     return to_do_repository.get_all_tasks(db)
@@ -46,7 +46,7 @@ def mark_task_as_completed(db: Session, task_name: str):
     
     to_do_repository.mark_task_as_completed(db, task_name)
     db.commit()
-    return {"Message", "Task with name {task_name} has been marked as completed!"}
+    return {"Message", f"Task with name {task_name} has been marked as completed!"}
 
 def delete_task(db: Session, task_name: str):
     if not to_do_repository.is_task_exists(db, task_name):
