@@ -1,0 +1,34 @@
+from fastapi import HTTPException
+from sqlalchemy.orm import Session
+
+from app.repository import to_do as to_do_repository
+from app.models import Task
+from app.schemas import TaskRequest, TaskResponse
+
+def get_task_by_name(db: Session, task_name: str) -> Task:
+    if not to_do_repository.is_task_exists(db, task_name):
+        raise HTTPException(404, detail=f"Task with name {task_name} wasn't found in database")
+    
+    task = to_do_repository.get_task_by_name(db, task_name)
+    return task
+
+def get_task_by_id(db: Session, task_id: int) -> Task:
+    if not to_do_repository.is_task_exists(db, task_id):
+        raise HTTPException(
+            404, 
+            detail=f"Task with id {task_id} wasn't found in the database"
+            )
+    
+    task = to_do_repository.get_task_by_name(db, task_id)
+    return task
+
+def get_all_tasks(db: Session) -> list[Task]:
+    return to_do_repository.get_all_tasks(db)
+
+def create_task(db: Session, task: TaskRequest) -> TaskResponse:
+    if to_do_repository.is_task_exists(db, task.task_name):
+        raise HTTPException(
+            400, 
+            detail=f"Task with name {task.task_name} already exists in the database!"
+            )
+
