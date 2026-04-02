@@ -7,16 +7,16 @@ from app.schemas import TaskRequest, TaskResponse
 
 def get_task_by_name(db: Session, task_name: str) -> Task:
     if not to_do_repository.is_task_exists(db, task_name):
-        raise HTTPException(404, detail=f"Task with name {task_name} wasn't found in database")
+        raise HTTPException(404, detail=f"Task with name {task_name} doesn't exist in the the database")
     
     task = to_do_repository.get_task_by_name(db, task_name)
     return task
 
 def get_task_by_id(db: Session, task_id: int) -> Task:
-    if not to_do_repository.is_task_exists(db, task_id):
+    if not to_do_repository.is_task_exists_by_id(db, task_id):
         raise HTTPException(
             404, 
-            detail=f"Task with id {task_id} wasn't found in the database"
+            detail=f"Task with id {task_id} doesn't exist in the the database"
             )
     
     task = to_do_repository.get_task_by_name(db, task_id)
@@ -28,7 +28,7 @@ def get_all_tasks(db: Session) -> list[Task]:
 def create_task(db: Session, task: TaskRequest) -> TaskResponse:
     if to_do_repository.is_task_exists(db, task.task_name):
         raise HTTPException(
-            400, 
+            404, 
             detail=f"Task with name {task.task_name} already exists in the database!"
             )
     task = to_do_repository.create_task(
@@ -37,10 +37,21 @@ def create_task(db: Session, task: TaskRequest) -> TaskResponse:
     db.commit()
     return TaskResponse.model_validate(task)
 
-def delete_task(db: Session, task_name):
+def mark_task_as_completed(db: Session, task_name: str):
     if not to_do_repository.is_task_exists(db, task_name):
         raise HTTPException(
-            400, 
+            404, 
+            detail=f"Task with name {task_name} doesn't exist in the database!"
+            )
+    
+    to_do_repository.mark_task_as_completed(db, task_name)
+    db.commit()
+    return {"Message", "Task with name {task_name} has been marked as completed!"}
+
+def delete_task(db: Session, task_name: str):
+    if not to_do_repository.is_task_exists(db, task_name):
+        raise HTTPException(
+            404, 
             detail=f"Task with name {task_name} doesn't exist in the database!"
             )
     

@@ -23,6 +23,10 @@ def get_task_by_id(task_id: int, db: Session = Depends(get_db)):
 def create_task(task: TaskRequest, db: Session = Depends(get_db)):
     return to_do_service.create_task(db, task)
 
+@router.put("/tasks/{task_name}")
+def mark_task_as_completed(task_name: str, db: Session = Depends(get_db)):
+    return to_do_service.mark_task_as_completed(db, task_name)
+
 @router.delete("tasks/{task_name}")
 def delete_task(task_name: str, db: Session = Depends(get_db)):
     to_do_service.delete_task(db, task_name)

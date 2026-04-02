@@ -11,6 +11,6 @@ app = FastAPI(
     version="1.0"
     )
 
-app.include_router(to_do.router, "/api/v1", tags=["tasks"])
+app.include_router(to_do.router, prefix="/api/v1", tags=["tasks"])
 
 Base.metadata.create_all(bind=engine)
