@@ -31,4 +31,18 @@ def create_task(db: Session, task: TaskRequest) -> TaskResponse:
             400, 
             detail=f"Task with name {task.task_name} already exists in the database!"
             )
+    task = to_do_repository.create_task(
+        db, task.task_name, task.author, task.description, task.deadline
+        )
+    db.commit()
+    return TaskResponse.model_validate(task)
 
+def delete_task(db: Session, task_name):
+    if not to_do_repository.is_task_exists(db, task_name):
+        raise HTTPException(
+            400, 
+            detail=f"Task with name {task_name} doesn't exist in the database!"
+            )
+    
+    to_do_repository.delete_task(db, task_name)
+    db.commit()

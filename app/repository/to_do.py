@@ -25,3 +25,7 @@ def create_task(
     db.add(task)
     db.flush()
     return task
+
+def delete_task(db: Session, task_name: str):
+    task = get_task_by_name(db, task_name)
+    db.delete(task)

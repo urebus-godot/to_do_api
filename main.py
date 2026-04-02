@@ -1,7 +1,16 @@
-from app.routers import to_do
-
 from fastapi import FastAPI
 
-app = FastAPI()
+from app.routers import to_do
 
-app.include_router(to_do.router, "/api", tags=["tasks"])
+from app.db import Base, engine
+
+app = FastAPI(
+    title="TO-DO application", 
+    summary="My first API!", 
+    description="This is simple to-do manager",
+    version="1.0"
+    )
+
+app.include_router(to_do.router, "/api/v1", tags=["tasks"])
+
+Base.metadata.create_all(bind=engine)
