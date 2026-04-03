@@ -20,3 +20,6 @@ class TaskResponse(TaskRequest):
     creation_date: datetime
     task_id: int
     is_completed: bool
+
+class UserRequest(BaseModel):
+    username: str = Field(..., max_length=64)

@@ -15,7 +15,7 @@ def get_tasks(db: Session = Depends(get_db)):
 def get_task_by_name(task_name: str, db: Session = Depends(get_db)):
     return to_do_service.get_task_by_name(db, task_name)
 
-@router.get("/tasks/{task_id}")
+@router.get("/tasks/{task_id}/")
 def get_task_by_id(task_id: int, db: Session = Depends(get_db)):
     return to_do_service.get_task_by_id(db, task_id)
 
