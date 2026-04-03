@@ -1,6 +1,10 @@
 fastapi[standard]
 uvicorn
-sqlalchemy
+sqlalchemy[asyncio]
 pytest
 pyjwt
 httpx
+asyncpg
+pydantic-settings
+python-dotenv
+alembi
