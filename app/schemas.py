@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 
 class TaskRequest(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -17,6 +17,6 @@ class TaskRequest(BaseModel):
 
 class TaskResponse(TaskRequest):
     model_config = ConfigDict(from_attributes=True)
-    creation_data: datetime
+    creation_date: datetime
     task_id: int
     is_completed: bool

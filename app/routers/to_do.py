@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
 from app.service import to_do as to_do_service
@@ -19,7 +19,7 @@ def get_task_by_name(task_name: str, db: Session = Depends(get_db)):
 def get_task_by_id(task_id: int, db: Session = Depends(get_db)):
     return to_do_service.get_task_by_id(db, task_id)
 
-@router.post("/tasks", response_model=TaskResponse)
+@router.post("/tasks", response_model=TaskResponse, status_code=status.HTTP_201_CREATED)
 def create_task(task: TaskRequest, db: Session = Depends(get_db)):
     return to_do_service.create_task(db, task)
 
@@ -27,7 +27,12 @@ def create_task(task: TaskRequest, db: Session = Depends(get_db)):
 def mark_task_as_completed(task_name: str, db: Session = Depends(get_db)):
     return to_do_service.mark_task_as_completed(db, task_name)
 
-@router.delete("tasks/{task_name}")
+@router.delete("/tasks/{task_name}")
 def delete_task(task_name: str, db: Session = Depends(get_db)):
     to_do_service.delete_task(db, task_name)
     return {"Message": f"Task with name {task_name} has been deleted"}
+
+@router.delete("/tasks")
+def delete_all_tasks(db: Session = Depends(get_db)):
+    to_do_service.delete_all_tasks(db)
+    return {"Message": "All tasks has been deleted"}
